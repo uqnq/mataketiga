@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MataKetiga - Portal Spiritual dan Kesadaran</title>
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4a306d;
+            --secondary: #8b72be;
+            --accent: #e6b89c;
+            --light: #f8f5f2;
+            --dark: #2d1b3d;
+            --text: #333333;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--dark);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links li {
+            margin: 0 1rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .intro-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .intro-section h1 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+        }
+        
+        .intro-section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        
+        /* Featured Content */
+        .featured-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .featured-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .featured-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .card-img {
+            height: 200px;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        .card-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .read-more {
+            display: inline-block;
+            color: var(--secondary);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .read-more:hover {
+            color: var(--primary);
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+        }
+        
+        .about-section p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .newsletter h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter p {
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-button {
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 4px 4px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background-color: #d8a583;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0 1rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+            
+            main {
+                padding: 0 1rem;
+            }
+            
+            .intro-section, .about-section {
+                padding: 1.5rem;
+            }
+            
+            .intro-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-button {
+                border-radius: 4px;
+                padding: 0.8rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-icon">👁️</div>
+                <h1 class="logo">MataKetiga</h1>
+            </div>
+            <p class="tagline">Portal Spiritual, Kesadaran, dan Kebijaksanaan Batin</p>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#">Beranda</a></li>
+                <li><a href="#">Mata Ketiga</a></li>
+                <li><a href="#">Meditasi</a></li>
+                <li><a href="#">Energi & Chakra</a></li>
+                <li><a href="#">Astrologi</a></li>
+                <li><a href="#">Ramalan</a></li>
+                <li><a href="#">Konsultasi</a></li>
+                <li><a href="#">Tentang Kami</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- Introduction Section -->
+        <section class="intro-section">
+            <h1>Selamat Datang di MataKetiga</h1>
+            <p>MataKetiga adalah portal spiritual yang didedikasikan untuk mengeksplorasi kesadaran, kebijaksanaan batin, dan potensi tak terbatas yang ada dalam setiap manusia. Di sini, kami percaya bahwa setiap individu memiliki kemampuan untuk mengakses wawasan yang lebih dalam tentang diri mereka sendiri dan alam semesta melalui pengembangan mata ketiga - pusat intuisi dan persepsi spiritual yang terletak di antara alis.</p>
+            <p>Melalui artikel, panduan, dan sumber daya yang kami sediakan, kami bertujuan untuk membantu Anda dalam perjalanan penemuan diri, pengembangan spiritual, dan perluasan kesadaran. Baik Anda baru memulai eksplorasi spiritual atau sudah berada di jalur ini untuk waktu yang lama, MataKetiga hadir sebagai teman dan pemandu dalam perjalanan transformatif Anda.</p>
+        </section>
+        
+        <!-- Featured Content -->
+        <section class="featured-section">
+            <h2 class="section-title">Artikel Pilihan</h2>
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <div class="card-img">Mata Ketiga</div>
+                    <div class="card-content">
+                        <h3>Apa Itu Mata Ketiga dan Bagaimana Mengaktifkannya</h3>
+                        <p>Pelajari tentang anatomi spiritual mata ketiga, fungsinya, dan teknik-teknik praktis untuk membuka dan mengaktifkan pusat intuisi ini.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="card-img">Meditasi</div>
+                    <div class="card-content">
+                        <h3>7 Teknik Meditasi untuk Meningkatkan Kesadaran Spiritual</h3>
+                        <p>Temukan berbagai metode meditasi yang dapat membantu Anda mencapai keadaan kesadaran yang lebih tinggi dan koneksi dengan diri sejati.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="card-img">Chakra</div>
+                    <div class="card-content">
+                        <h3>Memahami Sistem Chakra dan Keseimbangan Energi</h3>
+                        <p>Jelajahi tujuh chakra utama, fungsi masing-masing, dan cara menjaga keseimbangan energi untuk kesehatan fisik, mental, dan spiritual.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section class="about-section">
+            <h2 class="section-title">Tentang MataKetiga</h2>
+            <p>MataKetiga didirikan dengan visi untuk menciptakan komunitas spiritual yang inklusif dan mendukung, di mana setiap individu merasa aman untuk mengeksplorasi dan mengembangkan potensi spiritual mereka. Kami percaya bahwa spiritualitas adalah perjalanan personal yang unik untuk setiap orang, dan tidak ada satu jalur yang cocok untuk semua.</p>
+            <p>Konten kami dikurasi dan dibuat oleh praktisi spiritual berpengalaman, psikolog transpersonal, dan ahli dalam bidang kesadaran. Kami berkomitmen untuk menyajikan informasi yang akurat, berbasis pengalaman, dan mudah dipahami, sambil tetap menghormati keragaman keyakinan dan praktik spiritual.</p>
+            <p>Di MataKetiga, kami tidak hanya fokus pada teori tetapi juga pada aplikasi praktis. Anda akan menemukan panduan langkah demi langkah, latihan, dan teknik yang dapat Anda terapkan dalam kehidupan sehari-hari untuk meningkatkan kesejahteraan fisik, mental, dan spiritual Anda.</p>
+        </section>
+        
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <h2>Bergabunglah dengan Komunitas Spiritual Kami</h2>
+            <p>Dapatkan artikel eksklusif, panduan meditasi, dan update tentang acara spiritual langsung di inbox Anda. Bergabung dengan ribuan pencari kebenaran lainnya dalam perjalanan menuju kesadaran yang lebih tinggi.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Masukkan alamat email Anda" required>
+                <button type="submit" class="newsletter-button">Berlangganan</button>
+            </form>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>MataKetiga</h3>
+                <p>Portal spiritual untuk eksplorasi kesadaran, pengembangan intuisi, dan kebijaksanaan batin.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Kategori</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Mata Ketiga & Intuisi</a></li>
+                    <li><a href="#">Meditasi & Kesadaran</a></li>
+                    <li><a href="#">Energi & Penyembuhan</a></li>
+                    <li><a href="#">Astrologi & Ramalan</a></li>
+                    <li><a href="#">Mitologi & Simbolisme</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Panduan Pemula</a></li>
+                    <li><a href="#">Audio Meditasi</a></li>
+                    <li><a href="#">Kalender Spiritual</a></li>
+                    <li><a href="#">Konsultasi Online</a></li>
+                    <li><a href="#">Forum Komunitas</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Hubungi Kami</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Syarat & Ketentuan</a></li>
+                    <li><a href="#">Kontak</a></li>
+                    <li><a href="#">Karir</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 MataKetiga. Semua hak dilindungi undang-undang.</p>
+        </div>
+    </footer>
+</body>
+</html>
